@@ -1,24 +1,18 @@
 
 import type { Show } from "../data/watchlist";
 import { cn } from "../utils/cn";
-import { Button } from "./Button";
-import { useState } from "react";
-import { MorphIcon } from "morphicons/react";
-import { Trash, Check, SquarePen } from "lucide";
+
 
 
 type ShowRowProps = {
     show: Show,
     isSelected: boolean,
     onClick: () => void;
-    onEdit: () => void;
-    onDelete: () => void;
     onToggleWatched: () => void;
     onRate: (rating: number | null) => void;
 };
 
-export function ShowRow({ show, isSelected, onClick, onEdit, onDelete, onToggleWatched, onRate }: ShowRowProps) {
-    const [isDeleteHovered, setIsDeleteHovered] = useState(false);
+export function ShowRow({ show, isSelected, onClick,onToggleWatched, onRate }: ShowRowProps) {
 
     return (
         <div
@@ -78,45 +72,7 @@ export function ShowRow({ show, isSelected, onClick, onEdit, onDelete, onToggleW
                 "bg-purple-200": show.kind === 'serie',
             })}>{show.kind}</span>
 
-            <div className="flex gap-2">
-                <div
-                    onMouseEnter={() => setIsDeleteHovered(true)}
-                    onMouseLeave={() => setIsDeleteHovered(false)}
-                >
-                    <Button
-                        type="button"
-                        className="bg-red-500 hover:bg-red-600 text-white"
-                        onClick={(e) => {
-                            e.stopPropagation();
-                            onDelete();
-                        }}
-                    >
-                        <span className="flex items-center gap-2">
-                            <MorphIcon
-                                icon={isDeleteHovered ? Check : Trash}
-                                size={18}
-                                spring="snappy"
-                                reducedMotion="never"
-                            />
-                            Elimina
-                        </span>
-                    </Button>
-                </div>
-
-                <Button
-                    type="button"
-                    className="bg-slate-600 hover:bg-slate-700 text-white"
-                    onClick={(e) => {
-                        e.stopPropagation();
-                        onEdit();
-                    }}
-                >
-                    <span className="flex items-center gap-2">
-                        <MorphIcon icon={SquarePen} size={18} />
-                        Modifica
-                    </span>
-                </Button>
-            </div>
+         
         </div>
     );
 }
